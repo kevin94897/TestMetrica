@@ -1,0 +1,14 @@
+{
+  "name": "pokedex-mfe",
+  "private": true,
+  "scripts": {
+    "install:all": "npm --prefix shell install && npm --prefix mf-detail install && npm --prefix mf-history install",
+    "build:remotes": "npm --prefix mf-detail run build && npm --prefix mf-history run build",
+    "build:all": "npm run build:remotes && npm --prefix shell run build",
+    "start": "npm run build:remotes && concurrently -n detail,history,shell -c yellow,cyan,red \"npm --prefix mf-detail run preview\" \"npm --prefix mf-history run preview\" \"npm --prefix shell run dev\"",
+    "start:prod": "npm run build:all && concurrently -n detail,history,shell -c yellow,cyan,red \"npm --prefix mf-detail run preview\" \"npm --prefix mf-history run preview\" \"npm --prefix shell run preview\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
