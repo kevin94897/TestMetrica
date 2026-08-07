@@ -1,0 +1,23 @@
+import { svgImage, artworkImage } from '../api/pokeapi.js';
+
+export default function PokemonCard({ pokemon, onClick }) {
+  return (
+    <button className="card" onClick={() => onClick(pokemon)} title={pokemon.name}>
+      <div className="card-img">
+        <img
+          src={svgImage(pokemon.id)}
+          alt={pokemon.name}
+          loading="lazy"
+          onError={(e) => {
+            if (!e.currentTarget.dataset.fallback) {
+              e.currentTarget.dataset.fallback = '1';
+              e.currentTarget.src = artworkImage(pokemon.id);
+            }
+          }}
+        />
+      </div>
+      <span className="card-name">{pokemon.name}</span>
+      <span className="card-id">#{String(pokemon.id).padStart(3, '0')}</span>
+    </button>
+  );
+}
