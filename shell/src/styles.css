@@ -167,6 +167,25 @@ a {
   transform: scale(1.08);
 }
 
+.history-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  border-radius: 999px;
+  width: 38px;
+  height: 38px;
+  text-decoration: none;
+  transition: transform 0.2s, color 0.2s;
+}
+
+.history-toggle:hover {
+  transform: scale(1.08);
+  color: var(--text);
+}
+
 .theme-toggle-inline {
   border: 1px solid var(--border);
   background: var(--surface-2);
@@ -666,6 +685,10 @@ a {
 
   .link {
     display: none;
+  }
+
+  .history-toggle {
+    display: inline-flex;
   }
 
   .row,
