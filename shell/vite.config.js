@@ -11,8 +11,8 @@ export default defineConfig({
     federation({
       name: 'shell',
       remotes: {
-        mfDetail: 'http://localhost:3001/assets/remoteEntry.js',
-        mfHistory: 'http://localhost:3002/assets/remoteEntry.js',
+        mfDetail: `${process.env.VITE_MF_DETAIL_URL || 'http://localhost:3001'}/assets/remoteEntry.js`,
+        mfHistory: `${process.env.VITE_MF_HISTORY_URL || 'http://localhost:3002'}/assets/remoteEntry.js`,
       },
       shared: ['react', 'react-dom'],
     }),
