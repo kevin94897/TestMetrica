@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import AOS from 'aos';
+import 'aos/dist/aos.css';
 import { useThemeStore } from './store/useThemeStore.js';
 import { useAuthStore } from './store/useAuthStore.js';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
@@ -23,10 +25,19 @@ function Layout({ children }) {
 export default function App() {
   const theme = useThemeStore((s) => s.theme);
   const user = useAuthStore((s) => s.user);
+  const location = useLocation();
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
+
+  useEffect(() => {
+    AOS.init({ duration: 550, easing: 'ease-out-cubic', once: true, offset: 30 });
+  }, []);
+
+  useEffect(() => {
+    AOS.refreshHard();
+  }, [location.pathname]);
 
   return (
     <Routes>

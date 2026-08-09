@@ -51,3 +51,12 @@
 .mfh-btn:hover { border-color: var(--_red); }
 .mfh-btn-danger { background: var(--_red); border-color: var(--_red); color: #fff; }
 .mfh-btn-danger:hover { filter: brightness(0.92); }
+
+@media (max-width: 480px) {
+  .mfh { padding: 18px; border-radius: 12px; }
+  .mfh-title { font-size: 17px; }
+  .mfh-item { grid-template-columns: 44px 1fr auto; gap: 10px; padding: 8px 10px; }
+  .mfh-item img { width: 44px; height: 44px; }
+  .mfh-visits { font-size: 11px; padding: 3px 8px; }
+  .mfh-actions { flex-direction: column; }
+}

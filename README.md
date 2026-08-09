@@ -93,6 +93,9 @@ Design tokens como CSS variables en `:root` / `:root[data-theme='dark']` (Zustan
 ### Sesión
 Login simulado (no hay backend en el reto): cualquier usuario/contraseña no vacíos. La sesión persiste (`zustand/persist`), las rutas están protegidas (`ProtectedRoute`) y el header muestra al usuario con dropdown de **Cerrar sesión**.
 
+### Animaciones al hacer scroll (AOS)
+Se usa [AOS](https://michalsnik.github.io/aos/) en las 3 apps (cada una con su propia instancia, ya que no comparten bundle) para animar tarjetas, secciones e ítems al entrar en pantalla (`data-aos="fade-up"` / `fade-right`, con `data-aos-delay` escalonado). Como el contenido llega de forma asíncrona (`useQuery`/`useInfiniteQuery`), cada componente llama `AOS.refreshHard()` cuando cambian los datos para que AOS detecte los elementos recién montados.
+
 ## 📁 Estructura
 
 ```

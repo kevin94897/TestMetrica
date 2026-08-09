@@ -1,4 +1,6 @@
-import { useSyncExternalStore } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
+import AOS from 'aos';
+import 'aos/dist/aos.css';
 import { getHistory, clearHistory, subscribe } from './lib/history.js';
 import './history.css';
 
@@ -12,6 +14,11 @@ function getSnapshot() {
 export default function History({ onBack, onSelect }) {
   const items = useSyncExternalStore(subscribe, getSnapshot);
 
+  useEffect(() => {
+    AOS.init({ duration: 500, easing: 'ease-out-cubic', once: true, offset: 20 });
+    AOS.refreshHard();
+  }, [items.length]);
+
   return (
     <section className="mfh">
       <h1 className="mfh-title">Vistos recientemente</h1>
@@ -24,8 +31,8 @@ export default function History({ onBack, onSelect }) {
         </div>
       ) : (
         <ul className="mfh-list">
-          {items.map((item) => (
-            <li key={item.name}>
+          {items.map((item, i) => (
+            <li key={item.name} data-aos="fade-up" data-aos-delay={(i % 8) * 60}>
               <button className="mfh-item" onClick={() => onSelect?.(item)}>
                 <img
                   src={item.image}

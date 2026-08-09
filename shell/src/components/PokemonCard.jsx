@@ -1,8 +1,8 @@
 import { svgImage, artworkImage } from '../api/pokeapi.js';
 
-export default function PokemonCard({ pokemon, onClick }) {
+export default function PokemonCard({ pokemon, onClick, ...rest }) {
   return (
-    <button className="card" onClick={() => onClick(pokemon)} title={pokemon.name}>
+    <button className="card" onClick={() => onClick(pokemon)} title={pokemon.name} {...rest}>
       <div className="card-img">
         <img
           src={svgImage(pokemon.id)}

@@ -56,6 +56,8 @@ export default function SearchModal({ open, onClose, onSelect }) {
     };
   }, [open, onClose]);
 
+  const pokemons = list.data?.pages.flatMap((p) => p.results) ?? [];
+
   if (!open) return null;
 
   const submit = (e) => {
@@ -67,8 +69,6 @@ export default function SearchModal({ open, onClose, onSelect }) {
     setInput('');
     setTerm('');
   };
-
-  const pokemons = list.data?.pages.flatMap((p) => p.results) ?? [];
 
   return (
     <div className="modal" role="dialog" aria-modal="true" aria-label="Buscar un Pokémon">
@@ -117,8 +117,13 @@ export default function SearchModal({ open, onClose, onSelect }) {
         ) : (
           <>
             <div className="grid">
-              {pokemons.map((p) => (
-                <PokemonCard key={p.id} pokemon={p} onClick={onSelect} />
+              {pokemons.map((p, i) => (
+                <PokemonCard
+                  key={p.id}
+                  pokemon={p}
+                  onClick={onSelect}
+                  style={{ animationDelay: `${(i % 6) * 50}ms` }}
+                />
               ))}
             </div>
             <div ref={sentinelRef} />

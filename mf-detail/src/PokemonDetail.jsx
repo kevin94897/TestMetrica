@@ -4,6 +4,8 @@ import {
   QueryClientProvider,
   useQuery,
 } from '@tanstack/react-query';
+import AOS from 'aos';
+import 'aos/dist/aos.css';
 import './detail.css';
 
 // El MF maneja su propio QueryClient para no depender del contexto del Shell.
@@ -45,6 +47,11 @@ function Detail({ pokemonId, onBack, onLoaded }) {
     onLoaded({ id: data.id, name: data.name, image: svg || art || data.sprites?.front_default });
   }, [data, onLoaded]);
 
+  useEffect(() => {
+    AOS.init({ duration: 550, easing: 'ease-out-cubic', once: true, offset: 20 });
+    if (data) AOS.refreshHard();
+  }, [data]);
+
   if (isLoading) {
     return (
       <div className="mfd-state">
@@ -69,7 +76,7 @@ function Detail({ pokemonId, onBack, onLoaded }) {
 
   return (
     <article className="mfd">
-      <div className="mfd-hero">
+      <div className="mfd-hero" data-aos="fade-right">
         <img className="mfd-img" src={image} alt={data.name} />
         <div>
           <p className="mfd-id">#{String(data.id).padStart(3, '0')}</p>
@@ -91,7 +98,7 @@ function Detail({ pokemonId, onBack, onLoaded }) {
         </div>
       </div>
 
-      <section className="mfd-stats">
+      <section className="mfd-stats" data-aos="fade-up" data-aos-delay="150">
         <h2>Stats</h2>
         {data.stats.map(({ stat, base_stat }) => (
           <div className="mfd-stat" key={stat.name}>
