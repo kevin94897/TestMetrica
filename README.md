@@ -1,4 +1,4 @@
-# 🧪 Pokedex — Microfrontends (React + Vite + Module Federation)
+# Pokedex — Microfrontends (React + Vite + Module Federation)
 
 Solución al reto técnico Frontend Senior. Tres aplicaciones independientes integradas con **Module Federation** (`@originjs/vite-plugin-federation`):
 
@@ -8,7 +8,7 @@ Solución al reto técnico Frontend Senior. Tres aplicaciones independientes int
 | `mf-detail` | Microfrontend 1: Detalle de Pokémon | `http://localhost:3001` |
 | `mf-history` | Microfrontend 2: Historial de visitas | `http://localhost:3002` |
 
-## 🧰 Stack
+## Stack
 
 - **React 18 + Vite 5**
 - **Module Federation**: `@originjs/vite-plugin-federation`
@@ -16,7 +16,7 @@ Solución al reto técnico Frontend Senior. Tres aplicaciones independientes int
 - **Data fetching**: TanStack Query (`useQuery` / `useInfiniteQuery`, con manejo de loading / error / empty)
 - **Estilos**: CSS puro con variables (design tokens) para el tema claro/oscuro
 
-## 🚀 Instalación y ejecución
+## Instalación y ejecución
 
 Requisitos: Node ≥ 18.
 
@@ -111,7 +111,7 @@ pokedex-mfe/
 └── mf-history/     # MF2 (3002): expone ./History
 ```
 
-## ✅ Cobertura de requisitos
+## Cobertura de requisitos
 
 - [x] Login y sesión persistente con dropdown de cerrar sesión
 - [x] Home con categorías (5 tipos × 10 Pokémon)

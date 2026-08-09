@@ -16,8 +16,10 @@ export default function PokemonCard({ pokemon, onClick, ...rest }) {
           }}
         />
       </div>
-      <span className="card-name">{pokemon.name}</span>
-      <span className="card-id">#{String(pokemon.id).padStart(3, '0')}</span>
+      <div className="flex flex-col gap-2">
+        <span className="card-name">{pokemon.name}</span>
+        <span className="card-id">#{String(pokemon.id).padStart(3, '0')}</span>
+      </div>
     </button>
   );
 }

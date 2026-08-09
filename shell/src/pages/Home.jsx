@@ -62,7 +62,7 @@ export default function Home() {
   return (
     <div className="home">
       <button className="search-trigger" onClick={() => setSearchOpen(true)}>
-        🔍 Buscar un Pokémon
+        Buscar un Pokémon
       </button>
 
       {CATEGORIES.map((t) => (

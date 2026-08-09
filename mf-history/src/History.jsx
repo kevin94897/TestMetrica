@@ -25,7 +25,6 @@ export default function History({ onBack, onSelect }) {
 
       {items.length === 0 ? (
         <div className="mfh-empty">
-          <span className="mfh-empty-icon">🕒</span>
           <p>Aún no has visitado ningún Pokémon.</p>
           <p className="mfh-empty-hint">Abre el detalle de un Pokémon para verlo aquí.</p>
         </div>
