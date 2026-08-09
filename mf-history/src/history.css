@@ -1,0 +1,53 @@
+/* Usa las variables del Shell cuando está embebido; fallbacks para standalone. */
+.mfh {
+  --_surface: var(--surface, #fff);
+  --_surface-2: var(--surface-2, #eef0f3);
+  --_text: var(--text, #1c1f24);
+  --_muted: var(--text-muted, #626a75);
+  --_border: var(--border, #dde1e6);
+  --_red: var(--red, #e3350d);
+
+  max-width: 640px; margin: 0 auto;
+  background: var(--_surface);
+  border: 1px solid var(--_border);
+  border-radius: 16px;
+  padding: 26px;
+  color: var(--_text);
+  animation: mfh-rise 0.3s ease;
+}
+@keyframes mfh-rise { from { opacity: 0; transform: translateY(10px); } }
+
+.mfh-title { text-align: center; font-size: 20px; margin: 0 0 20px; }
+
+.mfh-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.mfh-item {
+  width: 100%;
+  display: grid; grid-template-columns: 56px 1fr auto;
+  align-items: center; gap: 14px;
+  background: var(--_surface-2);
+  border: 1px solid var(--_border);
+  border-radius: 12px; padding: 10px 14px;
+  color: var(--_text); cursor: pointer; text-align: left;
+  transition: transform 0.15s, border-color 0.15s;
+}
+.mfh-item:hover { transform: translateX(4px); border-color: var(--_red); }
+.mfh-item img { width: 56px; height: 56px; object-fit: contain; }
+.mfh-name { font-weight: 700; text-transform: capitalize; }
+.mfh-visits {
+  font-size: 12px; font-weight: 700;
+  background: var(--_red); color: #fff;
+  padding: 4px 10px; border-radius: 999px;
+}
+
+.mfh-empty { text-align: center; padding: 34px 10px; color: var(--_muted); }
+.mfh-empty-icon { font-size: 34px; }
+.mfh-empty-hint { font-size: 13px; }
+
+.mfh-actions { display: flex; justify-content: space-between; gap: 12px; margin-top: 22px; }
+.mfh-btn {
+  border: 1px solid var(--_border); background: var(--_surface-2); color: var(--_text);
+  border-radius: 10px; padding: 10px 18px; font-weight: 700; cursor: pointer;
+}
+.mfh-btn:hover { border-color: var(--_red); }
+.mfh-btn-danger { background: var(--_red); border-color: var(--_red); color: #fff; }
+.mfh-btn-danger:hover { filter: brightness(0.92); }
